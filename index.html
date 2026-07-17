@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jackson's Web Apps | Websites for local businesses</title>
+<meta name="description" content="I design and build websites for local businesses: sharp, fast, and built to turn visitors into customers.">
+<meta property="og:title" content="Jackson's Web Apps">
+<meta property="og:description" content="Websites that make local phones ring.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111315'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23e0704a' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: "Outfit";
+    src: url("assets/outfit.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: dark; /* single dark theme, locked at page level as a brand choice */
+    --bg: #111315;
+    --surface: #191c1f;
+    --line: #272b2f;
+    --text: #f2f0ed;
+    --muted: #a3abb3;
+    --accent: #e0704a;
+    --accent-strong: #ea7f5a;
+    --radius: 14px; /* media frames and cards: 14px. Buttons: pill. Inputs: none on this page. */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Outfit", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .wordmark {
+    font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
+    color: var(--text); text-decoration: none; white-space: nowrap;
+  }
+  .wordmark span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px; padding: 13px 26px;
+    font-family: inherit; font-size: 1rem; font-weight: 600;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s;
+  }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-primary { background: var(--accent); color: #16110e; }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .nav .btn { padding: 10px 20px; font-size: 0.95rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 96px; overflow: hidden; }
+  .hero-grid {
+    display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+    font-weight: 750; letter-spacing: -0.03em; line-height: 1.02;
+  }
+  h1 em { font-style: italic; color: var(--accent); line-height: 1.1; }
+  .hero p {
+    margin: 22px 0 32px; font-size: 1.15rem; color: var(--muted); max-width: 34ch;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .shot-stack { position: relative; }
+  .browser-frame {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgb(8 9 10 / 0.55);
+    transform: rotate(1.2deg);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .shot-stack:hover .browser-frame { transform: rotate(0deg); }
+  .browser-bar {
+    display: flex; align-items: center; justify-content: center;
+    padding: 9px 14px; border-bottom: 1px solid var(--line);
+  }
+  .browser-bar span {
+    font-size: 0.72rem; color: var(--muted);
+    background: var(--bg); border-radius: 999px; padding: 3px 14px;
+  }
+  .phone-frame {
+    position: absolute; bottom: -36px; left: -28px; width: 27%;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface);
+    box-shadow: 0 24px 60px rgb(8 9 10 / 0.6);
+    transform: rotate(-2deg);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .shot-stack:hover .phone-frame { transform: rotate(0deg) translateY(-4px); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 0; }
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--accent); margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
+  }
+
+  /* ---------- Case study ---------- */
+  .case { border-top: 1px solid var(--line); }
+  .case-head { max-width: 62ch; margin-bottom: 48px; }
+  .case-head p { margin-top: 18px; color: var(--muted); font-size: 1.1rem; }
+  .tall-frame {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface);
+    height: min(72vh, 640px); position: relative;
+    box-shadow: 0 30px 80px rgb(8 9 10 / 0.45);
+  }
+  .tall-frame img {
+    width: 100%;
+    transition: transform 6s ease-in-out; /* slow pan reveals the full page on hover */
+  }
+  .tall-frame:hover img { transform: translateY(calc(-100% + min(72vh, 640px))); }
+  .case-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px;
+  }
+  .case-meta h3 { font-size: 1.05rem; font-weight: 650; margin-bottom: 12px; }
+  .case-meta ul { list-style: none; }
+  .case-meta li {
+    color: var(--muted); padding: 9px 0; border-bottom: 1px solid var(--line);
+  }
+  .case-meta li:last-child { border-bottom: none; }
+  .case-meta .about-blurb { color: var(--muted); max-width: 48ch; }
+  .case-meta .about-blurb strong { color: var(--text); font-weight: 600; }
+  .live-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
+    color: var(--accent); text-decoration: none; font-weight: 600;
+  }
+  .live-link:hover { color: var(--accent-strong); text-decoration: underline; }
+
+  /* ---------- What you get ---------- */
+  .offer { border-top: 1px solid var(--line); }
+  .offer-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; }
+  .offer-grid > h2 { position: sticky; top: 108px; align-self: start; }
+  .offer-item { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .offer-item:first-child { padding-top: 6px; }
+  .offer-item:last-child { border-bottom: none; }
+  .offer-item h3 { font-size: 1.25rem; font-weight: 650; margin-bottom: 8px; }
+  .offer-item p { color: var(--muted); max-width: 52ch; }
+
+  /* ---------- Closing CTA ---------- */
+  .closing { border-top: 1px solid var(--line); text-align: center; padding: 128px 0; }
+  .closing h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  .closing p { margin: 20px auto 36px; color: var(--muted); font-size: 1.15rem; max-width: 44ch; }
+  .closing .email-plain {
+    display: block; margin-top: 20px; color: var(--muted);
+    font-size: 0.95rem; text-decoration: none;
+  }
+  .closing .email-plain:hover { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0; color: var(--muted); font-size: 0.9rem;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); }
+  .reveal.in {
+    opacity: 1; transform: none;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .browser-frame, .phone-frame, .tall-frame img, .btn { transition: none; }
+    .browser-frame { transform: none; }
+    .phone-frame { transform: none; }
+    .tall-frame:hover img { transform: none; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 860px) {
+    .nav-links a:not(.btn) { display: none; }
+    .hero { padding: 48px 0 72px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero p { max-width: none; }
+    .phone-frame { width: 32%; left: -8px; bottom: -24px; }
+    section { padding: 72px 0; }
+    .case-meta { grid-template-columns: 1fr; gap: 32px; }
+    .offer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .offer-grid > h2 { position: static; }
+    .closing { padding: 96px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">Jackson's<span> </span>Web<span> </span>Apps<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#offer">What you get</a>
+      <a class="btn btn-primary" href="mailto:jackmc02@gmail.com?subject=Website%20for%20my%20business">Email Jackson</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Websites that make local phones <em>ring.</em></h1>
+        <p>I design and build websites for local businesses: sharp, fast, and built to turn visitors into customers.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:jackmc02@gmail.com?subject=Website%20for%20my%20business">Email Jackson</a>
+          <a class="btn btn-ghost" href="#work">See the work</a>
+        </div>
+      </div>
+      <div class="shot-stack">
+        <figure class="browser-frame">
+          <div class="browser-bar"><span>southern-breeze-seven.vercel.app</span></div>
+          <img src="assets/sb-desktop.jpg" alt="Southern Breeze Heating and Cooling website on desktop" width="1600" height="1000" fetchpriority="high">
+        </figure>
+        <figure class="phone-frame">
+          <img src="assets/sb-mobile.jpg" alt="Southern Breeze website on a phone" width="433" height="900" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="work">
+    <div class="wrap">
+      <div class="case-head reveal">
+        <div class="eyebrow">Featured work</div>
+        <h2>Southern Breeze Heating &amp; Cooling</h2>
+        <p>A complete website for an owner-operated HVAC company in Aiken, South Carolina. Built to do one job: get homeowners to pick up the phone and call Troy.</p>
+      </div>
+      <div class="tall-frame reveal">
+        <img src="assets/sb-tall.jpg" alt="Full-page view of the Southern Breeze website" width="1200" height="2000" loading="lazy">
+      </div>
+      <div class="case-meta reveal">
+        <div>
+          <h3>What went into it</h3>
+          <ul>
+            <li>Custom design and all the copywriting</li>
+            <li>Mobile-first layout with tap-to-call everywhere</li>
+            <li>Service request form that sends leads straight to the owner</li>
+            <li>Search-friendly structure for "HVAC repair in Aiken"</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Why it works</h3>
+          <p class="about-blurb">Homeowners with a broken AC decide in seconds. The site answers their three questions immediately: <strong>can you fix it, are you local, how do I reach you.</strong> Everything else stays out of the way.</p>
+          <a class="live-link" href="https://southern-breeze-seven.vercel.app/" target="_blank" rel="noopener">Visit the live site &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="offer">
+    <div class="wrap offer-grid">
+      <h2 class="reveal">What you get</h2>
+      <div>
+        <div class="offer-item reveal">
+          <h3>A site built around your business</h3>
+          <p>Design, copy, and structure made for your trade. You talk about what you do; I turn it into a website that sells it.</p>
+        </div>
+        <div class="offer-item reveal">
+          <h3>Launched, not handed off</h3>
+          <p>Domain, hosting, and go-live are handled. You get a finished site on the internet, not a to-do list.</p>
+        </div>
+        <div class="offer-item reveal">
+          <h3>Care after launch</h3>
+          <p>An optional monthly plan covers edits, updates, and backups, so the site stays sharp while you run the business.</p>
+        </div>
+        <div class="offer-item reveal">
+          <h3>One person, straight answers</h3>
+          <p>You work with me directly, start to finish. Send an email today and you hear back from me, not an account manager.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap reveal">
+      <h2>Your business is next.</h2>
+      <p>Tell me what you do and where you do it. I'll reply with ideas and a plain quote.</p>
+      <a class="btn btn-primary" href="mailto:jackmc02@gmail.com?subject=Website%20for%20my%20business">Email Jackson</a>
+      <a class="email-plain" href="mailto:jackmc02@gmail.com">jackmc02@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jackson's Web Apps</span>
+    <span>Websites for local businesses</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
